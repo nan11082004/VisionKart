@@ -1,0 +1,1081 @@
+@import "tailwindcss";
+
+/* ============================================
+   VisionKart — Lenskart-Inspired Design System
+   ============================================ */
+
+@theme {
+  /* Brand Colors — Lenskart palette */
+  --color-primary: #003399;
+  --color-primary-dark: #002277;
+  --color-primary-light: #1a4db3;
+  --color-secondary: #00b5ad;
+  --color-accent-blue: #0076d7;
+
+  /* Neutral */
+  --color-neutral-50: #f8f8f8;
+  --color-neutral-100: #f0f0f0;
+  --color-neutral-200: #e0e0e0;
+  --color-neutral-300: #cccccc;
+  --color-neutral-400: #aaaaaa;
+  --color-neutral-500: #888888;
+  --color-neutral-600: #666666;
+  --color-neutral-700: #444444;
+  --color-neutral-800: #333333;
+  --color-neutral-900: #111111;
+
+  /* Semantic */
+  --color-success: #28a745;
+  --color-warning: #f5a623;
+  --color-error: #e02020;
+  --color-info: #0076d7;
+
+  /* Typography — Warby Parker style */
+  --font-display: 'DM Serif Display', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+
+  /* Shadows */
+  --shadow-card: 0 2px 8px rgba(0,0,0,0.08);
+  --shadow-header: 0 2px 8px rgba(0,0,0,0.10);
+  --shadow-dropdown: 0 8px 32px rgba(0,0,0,0.14);
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+}
+
+/* ============================================
+   Base Reset
+   ============================================ */
+@layer base {
+  *, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    min-width: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  body {
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    color: #1a1a1a;
+    background: #ffffff;
+    line-height: 1.5;
+    overflow-x: hidden;
+    max-width: 100vw;
+    font-size: 15px;
+    letter-spacing: -0.01em;
+  }
+
+  /* Warby Parker uses serif for display headings only */
+  h1, h2 {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-weight: 400;
+    line-height: 1.2;
+    color: #1a1a1a;
+  }
+
+  h3, h4, h5, h6 {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-weight: 600;
+    line-height: 1.3;
+    color: #1a1a1a;
+  }
+
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    background: none;
+  }
+
+  input, select, textarea {
+    font-family: inherit;
+  }
+}
+
+/* ============================================
+   Scrollbar
+   ============================================ */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #ccc; border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: #aaa; }
+
+/* ============================================
+   Selection
+   ============================================ */
+::selection { background: #003399; color: white; }
+
+/* ============================================
+   Focus
+   ============================================ */
+:focus-visible { outline: 2px solid #003399; outline-offset: 2px; }
+
+/* ============================================
+   Container
+   ============================================ */
+.lk-container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+@media (min-width: 1024px) {
+  .lk-container {
+    padding: 0 24px;
+  }
+}
+
+/* ============================================
+   Header Height
+   ============================================ */
+:root {
+  --topbar-h: 36px;
+  --navbar-h: 64px;
+  --header-total: calc(var(--topbar-h) + var(--navbar-h));
+}
+
+/* ============================================
+   Sticky Sidebar
+   ============================================ */
+.lk-sticky-sidebar {
+  position: sticky;
+  top: calc(var(--header-total) + 8px);
+  max-height: calc(100vh - var(--header-total) - 16px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+/* ============================================
+   Product Card Hover
+   ============================================ */
+/* Warby Parker cards — no border, just a very light grey background */
+.lk-card {
+  background: #ffffff;
+  border-radius: 8px;
+  transition: transform 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.lk-card:hover {
+  transform: translateY(-2px);
+}
+
+/* ============================================
+   Price Styling
+   ============================================ */
+/* Warby Parker price style */
+.lk-price {
+  font-size: 15px;
+  font-weight: 400;
+  color: #1a1a1a;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.lk-price-original {
+  font-size: 13px;
+  color: #9ca3af;
+  text-decoration: line-through;
+}
+
+.lk-price-discount {
+  font-size: 13px;
+  color: #1a1a1a;
+  font-weight: 500;
+}
+
+/* ============================================
+   Filter Toggle
+   ============================================ */
+.lk-toggle {
+  width: 44px;
+  height: 24px;
+  background: #ccc;
+  border-radius: 99px;
+  position: relative;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.lk-toggle.active {
+  background: #003399;
+}
+
+.lk-toggle::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  background: white;
+  border-radius: 50%;
+  transition: left 0.2s;
+}
+
+.lk-toggle.active::after {
+  left: 22px;
+}
+
+/* ============================================
+   Badge pill
+   ============================================ */
+.lk-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* ============================================
+   Tab active underline
+   ============================================ */
+/* Warby Parker tab style — charcoal underline, not blue */
+.lk-tab {
+  position: relative;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 400;
+  color: #6b7280;
+  cursor: pointer;
+  border: none;
+  background: none;
+  transition: color 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'DM Sans', sans-serif;
+  letter-spacing: 0;
+}
+
+.lk-tab:hover {
+  color: #1a1a1a;
+}
+
+.lk-tab.active {
+  color: #1a1a1a;
+  font-weight: 600;
+}
+
+.lk-tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #1a1a1a;
+  border-radius: 2px 2px 0 0;
+}
+
+/* ============================================
+   Shape selector circles (legacy fallback)
+   ============================================ */
+.lk-shape-circle {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: #f3f3f3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 8px;
+  transition: background 0.2s, transform 0.2s;
+  cursor: pointer;
+}
+
+.lk-shape-circle:hover {
+  background: #e8e8e8;
+  transform: scale(1.05);
+}
+
+/* ============================================
+   VisionKart — Premium Homepage Sections
+   ============================================ */
+
+/* ── Section Header ── */
+.vk-section-header {
+  margin-bottom: 32px;
+}
+
+.vk-section-title {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: 24px;
+  font-weight: 400;
+  color: #1a1a1a;
+  margin-bottom: 8px;
+}
+
+.vk-section-line {
+  width: 48px;
+  height: 3px;
+  background: linear-gradient(90deg, #003399, #0076d7);
+  border-radius: 2px;
+}
+
+/* ── Top Categories Section ── */
+.vk-categories-section {
+  background: #ffffff;
+  padding: 48px 0 40px;
+}
+
+.vk-categories-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+@media (min-width: 640px) {
+  .vk-categories-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+@media (min-width: 768px) {
+  .vk-categories-grid { grid-template-columns: repeat(6, 1fr); }
+}
+
+.vk-category-card {
+  text-align: center;
+  text-decoration: none;
+  display: block;
+}
+
+.vk-category-card-inner {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+  transition: transform 0.35s cubic-bezier(.25,.8,.25,1), box-shadow 0.35s ease;
+  border: 1px solid rgba(0,0,0,0.04);
+}
+
+.vk-category-card:hover .vk-category-card-inner {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(0,51,153,0.12);
+}
+
+.vk-category-img-wrap {
+  width: 80%;
+  height: 80%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vk-category-img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  transition: transform 0.5s cubic-bezier(.25,.8,.25,1);
+  filter: drop-shadow(0 4px 12px rgba(0,0,0,0.1));
+}
+
+.vk-category-card:hover .vk-category-img {
+  transform: scale(1.08) rotate(-2deg);
+}
+
+.vk-category-badge {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(135deg, #003399, #0057b8);
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+  padding: 4px 0;
+  letter-spacing: 0.05em;
+}
+
+.vk-category-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #444;
+  transition: color 0.2s;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.vk-category-card:hover .vk-category-label {
+  color: #003399;
+}
+
+/* ── Promo Banner ── */
+.vk-promo-banner {
+  background: linear-gradient(135deg, #001d6e 0%, #003399 50%, #0057b8 100%);
+  padding: 48px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.vk-promo-banner::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -10%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(255,255,255,0.06) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.vk-promo-banner::after {
+  content: '';
+  position: absolute;
+  bottom: -30%;
+  left: -5%;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(255,255,255,0.04) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.vk-promo-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  position: relative;
+  z-index: 2;
+}
+
+@media (min-width: 768px) {
+  .vk-promo-inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.vk-promo-content { color: white; }
+
+.vk-promo-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 8px;
+  display: block;
+}
+
+.vk-promo-title {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: clamp(28px, 5vw, 48px);
+  font-weight: 400;
+  line-height: 1.1;
+  color: white;
+}
+
+.vk-promo-sub {
+  color: rgba(255,255,255,0.5);
+  font-size: 13px;
+  margin-top: 10px;
+}
+
+.vk-promo-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: white;
+  color: #003399;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 14px 32px;
+  border-radius: 50px;
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+  flex-shrink: 0;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.vk-promo-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+}
+
+/* ── Frame Shapes Section ── */
+.vk-shapes-section {
+  background: #ffffff;
+  padding: 48px 0 40px;
+}
+
+.vk-shapes-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+@media (min-width: 640px) {
+  .vk-shapes-grid { grid-template-columns: repeat(5, 1fr); }
+}
+
+@media (min-width: 768px) {
+  .vk-shapes-grid { grid-template-columns: repeat(7, 1fr); }
+}
+
+.vk-shape-item {
+  text-align: center;
+  text-decoration: none;
+  display: block;
+}
+
+.vk-shape-circle {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: #f5f5f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 10px;
+  transition: all 0.3s cubic-bezier(.25,.8,.25,1);
+  cursor: pointer;
+  border: 2px solid transparent;
+}
+
+.vk-shape-item:hover .vk-shape-circle {
+  background: #eef2ff;
+  border-color: #003399;
+  transform: scale(1.1);
+  box-shadow: 0 8px 24px rgba(0,51,153,0.12);
+}
+
+.vk-shape-item:hover .vk-shape-circle svg {
+  stroke: #003399;
+}
+
+.vk-shape-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: #666;
+  transition: color 0.2s;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.vk-shape-item:hover .vk-shape-label {
+  color: #003399;
+  font-weight: 600;
+}
+
+/* ── Trending Editorial Section ── */
+.vk-trending-section {
+  background: #ffffff;
+  padding: 8px 0 48px;
+}
+
+.vk-trending-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .vk-trending-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+.vk-trending-card {
+  text-decoration: none;
+  display: block;
+}
+
+.vk-trending-card-inner {
+  border-radius: 20px;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: transform 0.4s cubic-bezier(.25,.8,.25,1), box-shadow 0.4s ease;
+  padding: 24px 16px;
+}
+
+.vk-trending-card:hover .vk-trending-card-inner {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 48px rgba(0,0,0,0.25);
+}
+
+.vk-trending-img-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 16px;
+}
+
+.vk-trending-img {
+  max-width: 90%;
+  max-height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 24px rgba(0,0,0,0.3));
+  transition: transform 0.5s cubic-bezier(.25,.8,.25,1);
+}
+
+.vk-trending-card:hover .vk-trending-img {
+  transform: scale(1.08) translateY(-4px);
+}
+
+.vk-trending-text {
+  width: 100%;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.vk-trending-accent {
+  font-size: 8px;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.vk-trending-label {
+  color: white;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.3;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.vk-trending-sub {
+  color: rgba(255,255,255,0.5);
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.vk-trending-cta {
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 8px;
+  display: inline-block;
+  transition: opacity 0.2s;
+}
+
+.vk-trending-card:hover .vk-trending-cta {
+  opacity: 0.8;
+}
+
+/* ── Virtual Try-On Banner ── */
+.vk-tryon-banner {
+  position: relative;
+  padding: 64px 16px;
+  background: linear-gradient(135deg, #001d6e 0%, #003399 60%, #0057b8 100%);
+  overflow: hidden;
+}
+
+.vk-tryon-banner::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(0,118,215,0.15) 0%, transparent 60%);
+  border-radius: 50%;
+}
+
+.vk-tryon-eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: #4fc3f7;
+  margin-bottom: 8px;
+}
+
+.vk-tryon-title {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: clamp(28px, 5vw, 52px);
+  font-weight: 400;
+  color: white;
+  margin-bottom: 12px;
+}
+
+.vk-tryon-desc {
+  color: rgba(255,255,255,0.6);
+  max-width: 420px;
+  margin: 0 auto 28px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.vk-tryon-cta {
+  display: inline-block;
+  background: white;
+  color: #003399;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 14px 40px;
+  border-radius: 50px;
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.vk-tryon-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+}
+
+/* ── Trust Bar ── */
+.vk-trust-bar {
+  background: #fafafa;
+  border-top: 1px solid #eee;
+  border-bottom: 1px solid #eee;
+  padding: 32px 0;
+}
+
+.vk-trust-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+@media (min-width: 768px) {
+  .vk-trust-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+.vk-trust-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.vk-trust-icon {
+  font-size: 28px;
+  flex-shrink: 0;
+}
+
+.vk-trust-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.vk-trust-desc {
+  font-size: 12px;
+  color: #888;
+  margin-top: 1px;
+}
+
+/* ============================================
+   Hero Slider arrows
+   ============================================ */
+.lk-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  width: 36px;
+  height: 36px;
+  background: rgba(255,255,255,0.9);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #333;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+.lk-arrow:hover {
+  background: #fff;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+}
+
+/* ============================================
+   Animations
+   ============================================ */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 800px 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* ============================================
+   Lenskart-Style Dark Navbar
+   ============================================ */
+
+/* Outer nav shell */
+.lk-navbar {
+  position: relative;
+  background-color: #0d0d0d;
+  height: 60px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+/* Inner flex row — logo | links | search | icons */
+.lk-navbar__inner {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 0 20px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+/* ── Logo ── */
+.lk-navbar__logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  margin-right: 28px;
+  opacity: 0.95;
+  transition: opacity 0.2s;
+}
+.lk-navbar__logo:hover { opacity: 1; }
+
+/* ── Nav link list ── */
+.lk-navbar__links {
+  display: none;
+  list-style: none;
+  align-items: center;
+  /* even spacing between all nav items */
+  gap: 6px;
+  flex-shrink: 0;
+}
+@media (min-width: 1024px) {
+  .lk-navbar__links { display: flex; }
+}
+
+.lk-navbar__item {
+  display: flex;
+  align-items: center;
+}
+
+/* ── Each nav link ── */
+.lk-navbar__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 6px 14px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: rgba(255,255,255,0.82);
+  white-space: nowrap;
+  border-radius: 4px;
+  transition: color 0.18s, background 0.18s;
+  text-transform: uppercase;
+}
+.lk-navbar__link:hover,
+.lk-navbar__link--active {
+  color: #ffffff;
+  background: rgba(255,255,255,0.08);
+}
+/* "TRY @ HOME" gets a teal accent */
+.lk-navbar__link--special {
+  color: #00d4c8;
+}
+.lk-navbar__link--special:hover {
+  color: #00ffe8;
+  background: rgba(0,212,200,0.12);
+}
+
+/* Chevron icon inside link */
+.lk-navbar__chevron {
+  width: 13px;
+  height: 13px;
+  transition: transform 0.2s;
+  flex-shrink: 0;
+}
+.lk-navbar__chevron--open {
+  transform: rotate(180deg);
+}
+
+/* ── Search Bar ── */
+.lk-navbar__search {
+  display: none;
+  align-items: center;
+  margin-left: auto;
+  margin-right: 16px;
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  height: 44px;
+  flex-shrink: 0;
+}
+@media (min-width: 768px) {
+  .lk-navbar__search { display: flex; }
+}
+
+.lk-navbar__search-icon {
+  position: absolute;
+  left: 16px;
+  width: 16px;
+  height: 16px;
+  color: #9ca3af;
+  flex-shrink: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.lk-navbar__search-input {
+  width: 100%;
+  height: 100%;
+  padding: 0 18px 0 44px;
+  background: #1f2937;
+  border: 1px solid #374151;
+  border-radius: 9999px;
+  font-size: 14px;
+  color: #ffffff;
+  transition: all 0.2s ease;
+  outline: none;
+}
+.lk-navbar__search-input::placeholder {
+  color: transparent;
+}
+.lk-navbar__search-input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+}
+
+/* ── Right Icons ── */
+.lk-navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.lk-navbar__icon-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  color: rgba(255,255,255,0.78);
+  transition: color 0.18s, background 0.18s;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+.lk-navbar__icon-btn:hover {
+  color: #ffffff;
+  background: rgba(255,255,255,0.1);
+}
+
+.lk-navbar__icon {
+  width: 20px;
+  height: 20px;
+}
+
+/* cart / wishlist badge */
+.lk-navbar__badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 3px;
+  background: #003399;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: 99px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+/* ── Mega Menu dropdown (white panel) ── */
+.lk-megamenu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: #ffffff;
+  border-top: 2px solid #003399;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.16);
+  z-index: 1000;
+}
+
+/* ── Eyeglasses Mega Menu Redesign ── */
+.lk-megamenu-eyeglasses {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  left: 50%;
+  transform: translateX(-50%) !important;
+  border-top: 1px solid #e5e7eb;
+  border-bottom: 1px solid #e5e7eb;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+  border-radius: 0 0 16px 16px;
+  z-index: 1000;
+}
+
+.lk-megamenu-eyeglasses-inner {
+  padding: 32px 40px;
+  width: 100%;
+}
+
+.lk-megamenu-eyeglasses-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr) 280px;
+  gap: 48px;
+  align-items: start;
+}
+
+.lk-megamenu-eyeglasses-promo {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Contacts Mega Menu Redesign ── */
+.lk-megamenu-contacts {
+  width: 100vw;
+  max-width: 1440px;
+  margin: 0 auto;
+  left: 50%;
+  transform: translateX(-50%) !important;
+  border-top: 3px solid #1E40AF;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+  border-radius: 0 0 20px 20px;
+  z-index: 1000;
+  background: #ffffff;
+}
+

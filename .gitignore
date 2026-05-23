@@ -1,0 +1,52 @@
+# Laravel
+/vendor/
+/node_modules/
+.env
+.env.backup
+.phpunit.result.cache
+Homestead.json
+Homestead.yaml
+auth.json
+npm-debug.log
+yarn-error.log
+
+# Storage (logs, cache, sessions — regenerated at runtime)
+/storage/logs/*.log
+/storage/framework/cache/data/
+/storage/framework/sessions/
+/storage/framework/views/
+/storage/app/public/
+
+# Laravel compiled files
+bootstrap/cache/*.php
+!bootstrap/cache/.gitignore
+
+# Frontend build output
+/frontend/node_modules/
+/frontend/dist/
+/frontend/.env
+
+# Vite / IDE
+.vite/
+*.local
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# PHP temp
+*.log
+php_errors.log
+
+# Test scripts (temp files used during dev)
+check_mongo.php
+test_mongo.php
+debug_cat.php
+drop_mongo.php
+fix_user_screenshots.py
+demo.html

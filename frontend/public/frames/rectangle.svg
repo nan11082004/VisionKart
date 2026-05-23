@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 280" fill="none">
+  <!-- Left Lens -->
+  <rect x="40" y="30" width="310" height="200" rx="30" ry="30" fill="rgba(200,210,220,0.08)" stroke="currentColor" stroke-width="14"/>
+  <!-- Right Lens -->
+  <rect x="450" y="30" width="310" height="200" rx="30" ry="30" fill="rgba(200,210,220,0.08)" stroke="currentColor" stroke-width="14"/>
+  <!-- Bridge -->
+  <path d="M350 100 Q400 135 450 100" stroke="currentColor" stroke-width="10" fill="none"/>
+  <!-- Left Temple Arm -->
+  <line x1="40" y1="100" x2="0" y2="90" stroke="currentColor" stroke-width="12" stroke-linecap="round"/>
+  <!-- Right Temple Arm -->
+  <line x1="760" y1="100" x2="800" y2="90" stroke="currentColor" stroke-width="12" stroke-linecap="round"/>
+  <!-- Nose Pads -->
+  <ellipse cx="360" cy="165" rx="8" ry="14" fill="currentColor" opacity="0.4"/>
+  <ellipse cx="440" cy="165" rx="8" ry="14" fill="currentColor" opacity="0.4"/>
+  <!-- Lens Glare -->
+  <ellipse cx="150" cy="80" rx="60" ry="20" fill="white" opacity="0.06"/>
+  <ellipse cx="560" cy="80" rx="60" ry="20" fill="white" opacity="0.06"/>
+</svg>
